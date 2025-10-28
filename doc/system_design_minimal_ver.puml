@@ -1,0 +1,129 @@
+@startuml
+!theme materia-outline
+
+title 🎥 **SSL-FFPlayer: Secure Media Pipeline Architecture**
+
+' --- Skin Parameters for a Colorful and Modern Look ---
+skinparam rectangle {
+  BackgroundColor #f9fafb
+  BorderColor #9ca3af
+  FontColor #111827
+  RoundCorner 15
+}
+skinparam component {
+  BackgroundColor #e0f2fe
+  BorderColor #0284c7
+  FontColor #0f172a
+  RoundCorner 12
+}
+skinparam note {
+  BackgroundColor #fef9c3
+  BorderColor #ca8a04
+  RoundCorner 8
+}
+skinparam actor {
+  BackgroundColor #fef2f2
+  BorderColor #dc2626
+  FontColor #7f1d1d
+}
+skinparam stack {
+  BackgroundColor #ffedd5
+  BorderColor #f97316
+  FontColor #7c2d12
+}
+skinparam hexagon {
+  BackgroundColor #ffedd5
+  BorderColor #f97316
+  FontColor #7c2d12
+}
+
+' === Actors ===
+actor "Media Server" as Server
+actor "User" as User
+
+' === Main Application Frame ===
+rectangle "SSL-FFPlayer Application" as App {
+
+  ' --- 1. Network Layer ---
+  rectangle "1️⃣ **Network Reception**" as NetLayer #eff6ff {
+    component "Network Reader (Audio)" as NetAud <<Thread>>
+    component "Network Reader (Video)" as NetVid <<Thread>>
+    note right of NetVid
+      Each thread runs a blocking
+      **`SSL_read()`** loop to receive
+      and decrypt RTP packets.
+    end note
+  }
+
+  ' --- 2. Demuxing Layer ---
+  rectangle "2️⃣ **Demuxing**" as DemuxLayer #f0fdf4 {
+    component "Demux Thread (FFmpeg)" as Demux <<Thread>>
+    note left of Demux
+      Reads from an **SDP file**
+      to listen on local UDP ports
+      and calls **`av_read_frame()`**.
+    end note
+  }
+
+  ' --- 3. Parallel Processing Paths ---
+  rectangle "3️⃣ **Parallel Processing Pipelines**" as ProcessingLayer #faf5ff {
+
+    ' Video Path
+    package "Video Pipeline" {
+      stack "video_q" as VidQ {
+       [AVPacket]
+      }
+      component "Video Decode Thread" as VidDec <<Thread>>
+    }
+
+    ' Audio Path
+    package "Audio Pipeline" {
+      stack "audio_q" as AudQ {
+        [AVPacket]
+      }
+      component "Audio Decode Thread" as AudDec <<Thread>>
+      hexagon "pcm_ringbuf\n(PCM Samples)" as RingBuf
+      component "SDL Audio Subsystem" as SDLAud <<SDL_Internal>>
+    }
+  }
+
+  ' --- 4. Main Thread for Rendering ---
+  rectangle "4️⃣ **Rendering & Control**" as MainLayer #fff7ed {
+      component "Main Thread" as Main
+  }
+
+}
+
+' --- Layout Control ---
+NetLayer -[hidden]down-> DemuxLayer
+DemuxLayer -[hidden]down-> ProcessingLayer
+ProcessingLayer -[hidden]down-> MainLayer
+
+' === Data Flow Connections ===
+' Encrypted Flow
+Server -[#ef4444,bold]-> NetAud : 🔒 Encrypted RTP (Audio)
+Server -[#ef4444,bold]-> NetVid : 🔒 Encrypted RTP (Video)
+
+' Decrypted RTP Forwarding
+NetAud -[#2563eb]-> Demux : Decrypted RTP\n(UDP Port 5008)
+NetVid -[#2563eb]-> Demux : Decrypted RTP\n(UDP Port 5006)
+
+' Demux to Queues
+Demux -[#16a34a]-> AudQ : Pushes Audio AVPacket
+Demux -[#16a34a]-> VidQ : Pushes Video AVPacket
+
+' Audio Pipeline Flow
+AudQ --> AudDec : Pulls Packet
+AudDec -[#9333ea]-> RingBuf : **Pushes** PCM Samples
+RingBuf -[#9333ea,dashed]-> SDLAud: **Pulls** PCM Samples
+SDLAud ..> User : 🔊 Plays Audio
+
+' Video Pipeline Flow
+VidQ --> VidDec : Pulls Packet
+VidDec ..> Main : Signals with\nFF_REFRESH_EVENT
+Main ..> User : 🖥️ Renders Video Frame
+
+' Main Control and User Interaction
+User ..> Main : Input (e.g., Quit)
+
+@enduml
