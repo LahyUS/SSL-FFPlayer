@@ -21,6 +21,9 @@
 # Ignore files with '_bk' anywhere in their name
 *_bk*
 
+# Ignore media files
+*.mp4
+
 # Ignore other files
 *.pcap
 *.tar.gz
