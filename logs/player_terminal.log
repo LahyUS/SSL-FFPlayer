@@ -1,0 +1,381 @@
+❯ ./ssl_ffplayer 27.71.234.88 8080 ./cert/client_signed.crt ./cert/client.key none ./sdp/relay.sdp > ./logs/fully_stream.log
+[sdp @ 0x55d76a366740] Opening './sdp/relay.sdp' for reading
+[sdp @ 0x55d76a366740] audio codec set to: pcm_mulaw
+[sdp @ 0x55d76a366740] audio samplerate set to: 8000
+[sdp @ 0x55d76a366740] audio channels set to: 1
+[sdp @ 0x55d76a366740] video codec set to: h264
+[sdp @ 0x55d76a366740] RTP Packetization Mode: 1
+[sdp @ 0x55d76a366740] RTP Profile IDC: 64 Profile IOP: 0 Level: 28
+[sdp @ 0x55d76a366740] Extradata set to 0x55d76a355050 (size: 36)
+[udp @ 0x55d76a375840] end receive buffer size reported is 8388608
+[udp @ 0x55d76a375400] end receive buffer size reported is 8388608
+[sdp @ 0x55d76a366740] setting jitter buffer size to 500
+[udp @ 0x55d76a3768c0] end receive buffer size reported is 8388608
+[udp @ 0x55d76a376380] end receive buffer size reported is 8388608
+[sdp @ 0x55d76a366740] setting jitter buffer size to 500
+[sdp @ 0x55d76a366740] Before avformat_find_stream_info() pos: 316 bytes read:316 seeks:0 nb_streams:2
+[h264 @ 0x55d76a37c200] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a37c200] Format yuvj420p chosen by get_format().
+[h264 @ 0x55d76a37c200] Reinit context to 1920x1088, pix_fmt: yuvj420p
+[h264 @ 0x55d76a37c200] Frame num gap 3 1
+[sdp @ 0x55d76a366740] max delay reached. need to consume packet
+[sdp @ 0x55d76a366740] RTP: missed 12 packets
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[sdp @ 0x55d76a366740] RTP: dropping old packet received too late
+[h264 @ 0x55d76a37c200] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a37c200] concealing 7163 DC, 7163 AC, 7163 MV errors in I frame
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a37c200] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[sdp @ 0x55d76a366740] All info found
+[sdp @ 0x55d76a366740] After avformat_find_stream_info() pos: 316 bytes read:316 seeks:0 frames:102
+Input #0, sdp, from './sdp/relay.sdp':
+  Metadata:
+    title           : RTP Push
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0, 73, 1/8000: Audio: pcm_mulaw, 8000 Hz, 1 channels, s16, 64 kb/s
+  Stream #0:1, 29, 1/90000: Video: h264 (High), 1 reference frame, yuvj420p(pc, bt709, progressive, left), 1920x1080 (1920x1088), 0/1, 20 fps, 20 tbr, 90k tbn, 40 tbc
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[swscaler @ 0x55d76b321f80] deprecated pixel format used, make sure you did set range correctly
+[SWR @ 0x55d76b36c780] Using s16p internally between filters
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] Format yuvj420p chosen by get_format().
+[h264 @ 0x55d76a3d8540] Reinit context to 1920x1088, pix_fmt: yuvj420p
+[h264 @ 0x55d76a3d8540] Frame num gap 3 1
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] concealing 7163 DC, 7163 AC, 7163 MV errors in I frame
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[READER-THREAD] forwarded=1000 dropped=0
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[READER-THREAD] forwarded=2000 dropped=0
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 7(SPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 8(PPS), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 5(IDR), nal_ref_idc: 3
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[sdp @ 0x55d76a366740] max delay reached. need to consume packet
+[sdp @ 0x55d76a366740] RTP: missed 2 packets
+[h264 @ 0x55d76a3d8540] nal_unit_type: 1(Coded slice of a non-IDR picture), nal_ref_idc: 2
+[h264 @ 0x55d76a3d8540] bytestream overread -5
+[h264 @ 0x55d76a3d8540] error while decoding MB 9 52, bytestream -5
+[h264 @ 0x55d76a3d8540] concealing 1960 DC, 1960 AC, 1960 MV errors in P frame
+[READER-THREAD] sendto failed (seq=45811) err=9 (Bad file descriptor). bytes_read=172 sent=-1
+[AVIOContext @ 0x55d76a355280] Statistics: 316 bytes read, 0 seeks

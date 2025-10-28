@@ -1,55 +1,30 @@
-# Prerequisites
-*.d
+# Ignore cert files
+/cert/
 
-# Object files
+# Ignore all shared library files
+*.so
+
+# Ignore all binary files (common executable types)
 *.o
-*.ko
-*.obj
+*.a
+*.out
+*.exe
+*.bin
 *.elf
 
-# Linker output
-*.ilk
-*.map
-*.exp
+# Ignore extensionless binaries inside build directories
+/build/
+/bin/
+/obj/
+/out/
 
-# Precompiled Headers
-*.gch
-*.pch
+# Ignore files with '_bk' anywhere in their name
+*_bk*
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+# Ignore media files
+*.mp4
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
-
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
-
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
-
-# debug information files
-*.dwo
+# Ignore other files
+*.pcap
+*.tar.gz
+.vscode

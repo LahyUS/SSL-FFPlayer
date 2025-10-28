@@ -1,0 +1,18 @@
+SSL-FFPlayer starting...
+
+
+--- Initializing Player ---
+
+--- Initializing stream for topic 'test_video' ---
+
+--- Network and DTLS Setup ---
+UDP incoming socket created successfully (fd: 3).
+Attempting to set UDP receive buffer to 4194304 bytes...
+Kernel actually set UDP receive buffer to 8388608 bytes.
+Set 5-second receive timeout on incoming socket.
+Configured incoming UDP socket (fd: 3).
+UDP incomming socket created successfully (fd: 3).
+Client certificate loaded successfully.
+Client private key loaded successfully.
+Client key and certificate verified.
+DTLS context created successfully.

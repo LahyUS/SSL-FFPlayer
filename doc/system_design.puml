@@ -1,0 +1,92 @@
+@startuml
+!theme vibrant
+' Explicitly set the layout direction to vertical
+top to bottom direction
+
+skinparam actorStyle awesome
+skinparam rectangle {
+  backgroundColor<<Thread>> LightBlue
+  borderColor<<Thread>> Blue
+  backgroundColor<<SDL_Internal>> LightGreen
+  borderColor<<SDL_Internal>> Green
+}
+skinparam queue {
+  backgroundColor LightYellow
+  borderColor Orange
+}
+skinparam hexagon {
+  backgroundColor LightYellow
+  borderColor Orange
+}
+
+actor "Media Server" as Server
+actor "User" as User
+
+package "SSL-FFPlayer Application" {
+    component "Main Thread" as Main
+
+    ' Group network components vertically
+    package "1. Network Reception" {
+        component "Network Reader\n(Audio)" as NetAud <<Thread>>
+        component "Network Reader\n(Video)" as NetVid <<Thread>>
+    }
+
+    component "Demux Thread" as Demux <<Thread>>
+
+    ' CORRECTED: Separate queues for Audio and Video
+    package "2. Packet Buffering" {
+        queue "audio_q\n(AVPacket)" as AudQ
+        queue "video_q\n(AVPacket)" as VidQ
+    }
+
+    ' Group decoding components
+    package "3. Decoding & Presentation" {
+        component "Audio Decode Thread" as AudDec <<Thread>>
+        component "Video Decode Thread" as VidDec <<Thread>>
+        hexagon "pcm_ringbuf\n(PCM Samples)" as RingBuf
+        component "SDL Audio Subsystem" as SDLAud <<SDL_Internal>>
+    }
+}
+
+' --- Define Vertical Layout using hidden links ---
+NetVid -[hidden]down-> Demux
+Demux -[hidden]down-> AudQ
+AudQ -[hidden]down-> AudDec
+VidQ -[hidden]down-> VidDec
+AudDec -[hidden]down-> RingBuf
+RingBuf -[hidden]down-> SDLAud
+
+
+' --- Data Flow Connections ---
+Server --> NetAud : Encrypted RTP (Audio)
+Server --> NetVid : Encrypted RTP (Video)
+
+NetAud --> Demux : Decrypted RTP\n(UDP Port 5008)
+NetVid --> Demux : Decrypted RTP\n(UDP Port 5006)
+
+' CORRECTED: Demux feeds two separate queues
+Demux --> AudQ : Audio AVPacket
+Demux --> VidQ : Video AVPacket
+
+' CORRECTED: Each decoder pulls from its own queue
+AudQ --> AudDec : Pulls
+VidQ --> VidDec : Pulls
+
+AudDec --> RingBuf : Pushes PCM Samples
+RingBuf --> SDLAud: Pulls PCM Samples
+
+VidDec ..> Main : FF_REFRESH_EVENT
+Main ..> User : Renders Video
+SDLAud ..> User : Plays Audio
+
+User ..> Main : Input Events
+
+' --- Control Flow from Main ---
+Main ..> NetAud : Create/Destroy
+Main ..> NetVid : Create/Destroy
+Main ..> Demux : Create/Destroy
+Main ..> AudDec : Create/Destroy
+Main ..> VidDec : Create/Destroy
+Main ..> SDLAud : Init/Shutdown
+
+@enduml
