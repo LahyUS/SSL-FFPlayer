@@ -1,0 +1,27 @@
+# Ignore cert files
+/cert/
+
+# Ignore all shared library files
+*.so
+
+# Ignore all binary files (common executable types)
+*.o
+*.a
+*.out
+*.exe
+*.bin
+*.elf
+
+# Ignore extensionless binaries inside build directories
+/build/
+/bin/
+/obj/
+/out/
+
+# Ignore files with '_bk' anywhere in their name
+*_bk*
+
+# Ignore other files
+*.pcap
+*.tar.gz
+.vscode

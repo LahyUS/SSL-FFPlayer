@@ -1,0 +1,72 @@
+@startuml
+!theme materia-outline
+
+title 🎥 **Secure RTP Player Architecture (SSL + FFmpeg + SDL2)**
+
+skinparam rectangle {
+  BackgroundColor #f9fafb
+  BorderColor #9ca3af
+  FontColor #111827
+  RoundCorner 15
+}
+
+skinparam component {
+  BackgroundColor #e0f2fe
+  BorderColor #0284c7
+  FontColor #0f172a
+  RoundCorner 12
+}
+
+skinparam note {
+  BackgroundColor #fef9c3
+  BorderColor #ca8a04
+}
+
+skinparam actor {
+  BackgroundColor #fef2f2
+  BorderColor #dc2626
+  FontColor #7f1d1d
+  RoundCorner 12
+}
+
+' === Actors ===
+actor "Relay Server\n(RTP Sender)" as Server
+actor "User Display\n(Screen / Speakers)" as Screen
+
+rectangle "Linux-64 Player Application" as App {
+
+  rectangle "1️⃣ Networking & Security" as NetLayer #eff6ff {
+    component "TCP Socket" as TCP
+    component "OpenSSL (libssl, libcrypto)" as SSL
+  }
+
+  rectangle "2️⃣ FFmpeg I/O Bridge" as IOBridge #f0fdf4 {
+    component "Custom AVIOContext" as AVIO
+    note right of AVIO
+      Provides **read() callback** → uses `SSL_read()`
+      so FFmpeg receives decrypted RTP data.
+    end note
+  }
+
+  rectangle "3️⃣ FFmpeg Processing" as FFmpeg #faf5ff {
+    component "libavformat\n(Demuxer)" as AVFormat
+    component "libavcodec\n(Decoder)" as AVCodec
+    component "libswscale\n(Scaler / Converter)" as SWScale
+  }
+
+  rectangle "4️⃣ Rendering" as Render #ecfdf5 {
+    component "SDL2 Renderer" as SDL
+  }
+}
+
+' === Data Flow ===
+Server -[#ef4444]> TCP : 🔒 Encrypted RTP Stream
+TCP -[#2563eb]-> SSL : SSL/TLS Handshake
+SSL -[#16a34a]-> AVIO : Decrypted RTP Data (via SSL_read)
+AVIO -[#7c3aed]-> AVFormat : avformat_open_input() / av_read_frame()
+AVFormat -[#7c3aed]-> AVCodec : Compressed Packets (e.g. H.264)
+AVCodec -[#9333ea]-> SWScale : Decoded Raw Frames (YUV)
+SWScale -[#0d9488]-> SDL : RGB Frames for Display
+SDL -[#84cc16]-> Screen : 🖥️ Render to Window / Speakers
+
+@enduml
